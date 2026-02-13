@@ -60,7 +60,7 @@ export function TaskListPage() {
     // WebSocket connection for real-time updates
     useEffect(() => {
         const client = new Client({
-            brokerURL: 'ws://localhost:8080/ws',
+            brokerURL: import.meta.env.VITE_WS_URL || 'ws://localhost:8080/ws',
             onConnect: () => {
                 console.log('WebSocket connected');
                 client.subscribe('/topic/tasks', (message) => {
